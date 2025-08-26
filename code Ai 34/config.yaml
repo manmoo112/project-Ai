@@ -1,0 +1,83 @@
+# SuperAI System Configuration
+system:
+  name: "SuperAI"
+  version: "1.0.0"
+  max_memory_usage: 12  # GB (leaving 4GB for system)
+  concurrent_requests: 3
+  
+# Local AI Models (Ollama) - Optimized for Speed
+ollama:
+  host: "http://localhost:11434"
+  models:
+    general: "tinyllama:latest"   # Fastest model for all tasks
+    code: "tinyllama:latest"      # Use fastest for coding too
+    fast: "tinyllama:latest"      # Quick responses
+  timeout: 30                     # Reduced timeout for faster failures
+  max_tokens: 100                 # Shorter responses = faster
+  temperature: 0.3                # Lower creativity = faster generation
+  
+# YouTube Learning Capabilities
+youtube_learning:
+  enabled: true
+  max_video_length: 7200  # Maximum video length in seconds (2 hours)
+  supported_formats: ["mp4", "webm", "mkv"]
+  transcript_languages: ["en", "hi", "es", "fr", "de"]
+  download_path: "data/youtube_videos"
+  cache_transcripts: true
+  auto_summarize: true
+
+# Cloud AI Services (Optional - for advanced features)
+cloud_ai:
+  anthropic:
+    api_key: ""  # Add your Anthropic API key for advanced analysis
+    models:
+      claude: "claude-3-sonnet-20240229"
+    enabled: false
+
+  google:
+    api_key: ""  # Add your Google AI API key for advanced features
+    models:
+      gemini: "gemini-pro"
+    enabled: false
+
+# AI Routing Rules - Optimized for Speed with YouTube Learning
+routing:
+  # Use fastest model for everything with YouTube learning support
+  rules:
+    - condition: "youtube_video"
+      priority: ["ollama:tinyllama"]
+      features: ["youtube_transcript", "video_summary", "content_analysis"]
+    - condition: "code_related"
+      priority: ["ollama:tinyllama"]
+    - condition: "creative_writing"
+      priority: ["ollama:tinyllama"]
+    - condition: "quick_question"
+      priority: ["ollama:tinyllama"]
+    - condition: "complex_reasoning"
+      priority: ["ollama:tinyllama"]
+    - condition: "privacy_sensitive"
+      priority: ["ollama:tinyllama"]
+      
+# Memory and Context
+memory:
+  max_context_length: 8192
+  conversation_history: 50  # Number of messages to keep
+  persistent_storage: true
+  vector_db: "chromadb"
+  
+# Web Interface
+interface:
+  host: "localhost"
+  port: 8000
+  theme: "dark"
+  enable_voice: false
+  enable_image_upload: true
+  
+# Performance Settings - Optimized for Speed
+performance:
+  model_switching_delay: 0  # No delay
+  cache_responses: true
+  cache_ttl: 3600  # 1 hour
+  parallel_processing: true
+  skip_analysis: true       # Skip request analysis for speed
+  fast_mode: true          # Enable all speed optimizations
